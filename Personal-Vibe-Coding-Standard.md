@@ -8,7 +8,7 @@ Since we have ai agents like Claude Code, we need to standardize how we use AI a
 | --- | --- |
 | [Working Principles](#Working-Principles) | Seven rules for everyday work with AI agents |
 | [AI Context Files](#Context-Files) | The standard project structure for agent context |
-| [CLAUDE.md Guide](CLAUDE-md-Guide) | What to put in `CLAUDE.md`, and what to leave out |
+| [CLAUDE.md Guide](#CLAUDE-md-Guide) | What to put in `CLAUDE.md`, and what to leave out |
 | [CLAUDE.md Refactor Prompt](CLAUDE-md-Refactor-Prompt) | A prompt to fix a long, outdated, or contradictory `CLAUDE.md` |
 | [Recommended Skills](Recommended-Skills) | Skills worth installing |
 
@@ -61,4 +61,70 @@ project-name/
 ```
 
 To write the `CLAUDE.md` file, see the [CLAUDE.md Guide](CLAUDE-md-Guide).
+
+## CLAUDE.md Guide
+
+`CLAUDE.md` is the map of the project for your agent. It is loaded in every session, so every line uses context, even when it is not relevant to the task.
+
+#### Rules
+
+1. **Keep it short.** Stay under 200 lines, shorter is better.
+2. **Write only what the agent can't find in the project files.** Leave out anything it can read from the code, config files, or folder structure.
+3. **Use [progressive disclosure](https://www.aihero.dev/a-complete-guide-to-agents-md#use-progressive-disclosure).** Keep only the rules that apply to every task in `CLAUDE.md`. Move the rest to separate files and link to them, so the agent reads them only when needed.
+4. **Keep one source of truth.** Write each rule in one place only. Rules that contradict other `.md` or project files fill the context window and make the agent's output inconsistent.
+
+#### What goes where
+
+| Keep in `CLAUDE.md` | Move to a linked file | Leave out |
+| --- | --- | --- |
+| One-sentence project description | Coding conventions per language or area | Folder listings and dependency lists |
+| Non-standard build, test, or run commands | Testing, API, and database guidelines | Generic advice such as "write clean code" |
+| Constraints and gotchas that affect every task | Deployment and release steps | Rules already enforced by a linter or formatter |
+
+#### Example link
+
+```markdown
+When writing or changing tests, read [docs/agents/testing.md](docs/agents/testing.md).
+```
+
+#### Fixing an existing file
+
+Use this prompt when your `CLAUDE.md` is too long, outdated, or contradictory. Commit your current files first, then run it from the project root in a new session.
+```text
+Refactor this project's CLAUDE.md to follow progressive disclosure: the root
+file holds only what every task needs, and links to everything else.
+
+Step 1 - Analyze. Do not edit any file yet.
+- Read CLAUDE.md, every nested CLAUDE.md, and every file they reference.
+- Detect the tech stack, commands, and conventions from the project files.
+  Do not assume a language, framework, or package manager.
+- Assign every existing instruction to exactly one group:
+  - ROOT: needed for every task and not discoverable from the project files.
+  - MOVE: needed only for some tasks. Name the topic it belongs to.
+  - DELETE: duplicated, outdated, vague, discoverable from the project files,
+    already enforced by tooling, or something you would do by default.
+  - CONFLICT: contradicts another instruction or the actual project files.
+
+Step 2 - Report, then wait for my approval.
+- Show each instruction with its group and a short reason.
+- For each CONFLICT, quote both sides with their file paths and ask me which
+  one is correct. Do not choose for me.
+- Show the proposed file structure.
+
+Step 3 - Apply after I approve.
+- Rewrite CLAUDE.md with a one-sentence project description, non-standard
+  commands, rules for every task, and links. Stay well under 200 lines.
+- Create one file per topic in docs/agents/, or in the project's existing docs
+  folder. Create only the topics this project needs.
+- Write each link as a plain Markdown link that says when to read the file, for
+  example: "When changing the API, read [docs/agents/api.md](docs/agents/api.md)."
+  Do not use @ imports, because they load the file in every session.
+- Preserve the meaning of every rule you keep. Do not invent new rules.
+
+Step 4 - Verify and report.
+- Every original instruction is kept, moved, or deleted with my approval.
+- Every link resolves, every listed command exists in the project, and no rule
+  appears in more than one file.
+- Show the line count of CLAUDE.md before and after.
+```
 
