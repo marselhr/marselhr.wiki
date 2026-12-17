@@ -10,7 +10,7 @@ Since we have ai agents like Claude Code, we need to standardize how we use AI a
 | [AI Context Files](#Context-Files) | The standard project structure for agent context |
 | [CLAUDE.md Guide](#CLAUDE-md-Guide) | What to put in `CLAUDE.md`, and what to leave out |
 | [CLAUDE.md Refactor Prompt](CLAUDE-md-Refactor-Prompt) | A prompt to fix a long, outdated, or contradictory `CLAUDE.md` |
-| [Recommended Skills](Recommended-Skills) | Skills worth installing |
+| [Recommended Skills](#Recommended-Skills) | Skills worth installing |
 
 ## Working Principles
 
@@ -128,3 +128,10 @@ Step 4 - Verify and report.
 - Show the line count of CLAUDE.md before and after.
 ```
 
+## Recomended Skills
+
+| No | Skill | Function |
+| --- | --- | --- |
+| 1 | [Matt Pocock Skills](https://github.com/mattpocock/skills), especially [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) | A set of engineering skills covering work such as TDD, debugging, and code review. `grill-me` interviews you about a plan or design to sharpen it before you build. |
+| 2 | [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Anthropic's skill for building or reshaping UI with a deliberate visual direction, typography, and layout instead of templated defaults. |
+| 3 | [antislop](https://github.com/miqdadbadjuber/anti-slop) | Rules that filter generic AI-generated patterns out of UI designs, text, and code. |
