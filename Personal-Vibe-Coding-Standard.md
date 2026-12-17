@@ -60,20 +60,20 @@ project-name/
 └── package.json
 ```
 
-To write the `CLAUDE.md` file, see the [CLAUDE.md Guide](CLAUDE-md-Guide).
+
 
 ## CLAUDE.md Guide
 
 `CLAUDE.md` is the map of the project for your agent. It is loaded in every session, so every line uses context, even when it is not relevant to the task.
 
-#### Rules
+**Rules**
 
 1. **Keep it short.** Stay under 200 lines, shorter is better.
 2. **Write only what the agent can't find in the project files.** Leave out anything it can read from the code, config files, or folder structure.
 3. **Use [progressive disclosure](https://www.aihero.dev/a-complete-guide-to-agents-md#use-progressive-disclosure).** Keep only the rules that apply to every task in `CLAUDE.md`. Move the rest to separate files and link to them, so the agent reads them only when needed.
 4. **Keep one source of truth.** Write each rule in one place only. Rules that contradict other `.md` or project files fill the context window and make the agent's output inconsistent.
 
-#### What goes where
+**What goes where**
 
 | Keep in `CLAUDE.md` | Move to a linked file | Leave out |
 | --- | --- | --- |
@@ -81,13 +81,13 @@ To write the `CLAUDE.md` file, see the [CLAUDE.md Guide](CLAUDE-md-Guide).
 | Non-standard build, test, or run commands | Testing, API, and database guidelines | Generic advice such as "write clean code" |
 | Constraints and gotchas that affect every task | Deployment and release steps | Rules already enforced by a linter or formatter |
 
-#### Example link
+**Example link**
 
 ```markdown
 When writing or changing tests, read [docs/agents/testing.md](docs/agents/testing.md).
 ```
 
-#### Fixing an existing file
+**Fixing an existing file**
 
 Use this prompt when your `CLAUDE.md` is too long, outdated, or contradictory. Commit your current files first, then run it from the project root in a new session.
 ```text
